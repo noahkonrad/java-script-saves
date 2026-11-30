@@ -6,6 +6,8 @@ let paintshopbuy;
 let bodyshopbuy;
 let wheelshopbuy;
 let cuplershopbuy;
+let numClicks
+let partsupgrade
 
 async function setup() {
   createCanvas(2000, 2000);
@@ -32,6 +34,8 @@ async function setup() {
 
   cuplershopbuy = await loadImage("5.png");
   console.log("Coupler shop loaded");
+  numClicks = 0
+  partsupgrade = 0
 }
 
 function draw() {
@@ -47,8 +51,27 @@ function draw() {
   if (bodyshopbuy) image(bodyshopbuy, 1566, 1035, 376, 303);
   if (wheelshopbuy) image(wheelshopbuy, 1563, 1358, 375, 284);
   if (cuplershopbuy) image(cuplershopbuy, 1563, 1685, 372, 284);
+
+  textSize(220)
+  fill(0,0,0)
+ text(numClicks, 100, 400);
+  
+  //console.log ("Number of clicks: " + numClicks)
 }
 
-function mousePressed() {
-  console.log("X: " + mouseX + " | Y: " + mouseY);
-}
+function mousePressed(){
+    if(mouseX > 0 && mouseX < 614 && mouseY > 752 && mouseY < 1362)
+    {
+      numClicks++;
+    }//click cookee
+
+    if(mouseX > 1564 && mouseX < 1959 && mouseY > 248 && mouseY < 614)
+    {
+      if(numClicks >= 10)
+      {
+       partsupgrade++;
+        numClicks = numClicks - 10
+      }
+    }
+   console.log("X: " + mouseX + " | Y: " + mouseY);
+  }
