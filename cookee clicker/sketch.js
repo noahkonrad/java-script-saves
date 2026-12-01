@@ -44,7 +44,7 @@ function draw() {
   if (cuplershopbuy) image(cuplershopbuy, 1563, 1685, 372, 284);
 
   textAlign(CENTER, CENTER);
-  textSize(220);
+  textSize(170);
   fill(0, 0, 0);
   text(Math.floor(numCookies), 306, 303);
 
