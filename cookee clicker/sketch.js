@@ -12,6 +12,11 @@ let paintupgrade;
 let wheelupgrade;
 let cuplerupgrade;
 let countTime;
+let bodyshopprice;
+let partsshopprice;
+let paintshopprice;
+let wheelshopprice;
+let cuplershopprice;
 
 async function setup() {
   createCanvas(2000, 2000);
@@ -30,6 +35,11 @@ async function setup() {
   cuplerupgrade = 0;
   countTime = 0;
   numCookies = 0;
+  bodyshopprice = 12000;
+  partsshopprice = 2500;
+  paintshopprice = 500;
+  wheelshopprice = 100;
+  cuplershopprice = 15;
 }
 
 function draw() {
@@ -49,56 +59,63 @@ function draw() {
   text(Math.floor(numCookies), 306, 303);
 
   // Cost text next to each icon
-  textSize(70);
-  text("75", 1480, 430);
-  text("100", 1480, 830);
-  text("25", 1480, 1185);
-  text("25", 1480, 1500);
-  text("25", 1480, 1825);
+  textSize(50);
+  text(round(partsshopprice), 1510, 430);
+  text(round(bodyshopprice), 1510, 830);
+  text(round(paintshopprice), 1510, 1185);
+  text(round(wheelshopprice), 1510, 1500);
+  text(round(cuplershopprice), 1510, 1825);
 
   countTime++;
   if (countTime % 60 === 0) {
-    numCookies = numCookies + (partsupgrade * 30) + (bodyupgrade * 40) + (paintupgrade * 10) + (wheelupgrade * 10) + (cuplerupgrade * 10);
+    numCookies = numCookies + (cuplerupgrade * 1) + (wheelupgrade * 8) + (paintupgrade * 45) + (partsupgrade * 260) + (bodyupgrade * 1500);
   }
 }
 
 function mousePressed() {
+  console.log("X: " + mouseX + " | Y: " + mouseY);
+
   if (mouseX > 0 && mouseX < 614 && mouseY > 752 && mouseY < 1362) {
     numCookies++;
   }
 
-  if (mouseX > 1564 && mouseX < 1959 && mouseY > 248 && mouseY < 614) {
-    if (numCookies >= 75) {
+  if (mouseX > 1564 && mouseX < 1959 && mouseY > 248 && mouseY < 614) { // parts shop
+    if (numCookies >= round(partsshopprice)) {
       partsupgrade++;
-      numCookies = numCookies - 75;
+      numCookies = numCookies - round(partsshopprice);
+      partsshopprice = partsshopprice * 1.22;
     }
   }
 
-  if (mouseX > 1564 && mouseX < 1959 && mouseY > 649 && mouseY < 1012) {
-    if (numCookies >= 100) {
+  if (mouseX > 1564 && mouseX < 1959 && mouseY > 649 && mouseY < 1012) { // body shop 
+    if (numCookies >= round(bodyshopprice)) {
       bodyupgrade++;
-      numCookies = numCookies - 100;
+      numCookies = numCookies - round(bodyshopprice);
+      bodyshopprice = bodyshopprice * 1.25;
     }
   }
 
-  if (mouseX > 1566 && mouseX < 1942 && mouseY > 1035 && mouseY < 1338) {
-    if (numCookies >= 25) {
+  if (mouseX > 1566 && mouseX < 1942 && mouseY > 1035 && mouseY < 1338) { // paint shop
+    if (numCookies >= round(paintshopprice)) {
       paintupgrade++;
-      numCookies = numCookies - 25;
+      numCookies = numCookies - round(paintshopprice);
+      paintshopprice = paintshopprice * 1.20;
     }
   }
 
-  if (mouseX > 1563 && mouseX < 1938 && mouseY > 1358 && mouseY < 1642) {
-    if (numCookies >= 25) {
+  if (mouseX > 1563 && mouseX < 1938 && mouseY > 1358 && mouseY < 1642) { // wheel shop
+    if (numCookies >= round(wheelshopprice)) {
       wheelupgrade++;
-      numCookies = numCookies - 25;
+      numCookies = numCookies - round(wheelshopprice);
+      wheelshopprice = wheelshopprice * 1.18;
     }
   }
 
-  if (mouseX > 1563 && mouseX < 1935 && mouseY > 1685 && mouseY < 1969) {
-    if (numCookies >= 25) {
+  if (mouseX > 1563 && mouseX < 1935 && mouseY > 1685 && mouseY < 1969) { // cupler shop
+    if (numCookies >= round(cuplershopprice)) {
       cuplerupgrade++;
-      numCookies = numCookies - 25;
+      numCookies = numCookies - round(cuplershopprice);
+      cuplershopprice = cuplershopprice * 1.15;
     }
   }
 }
