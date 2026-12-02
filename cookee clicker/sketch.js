@@ -59,7 +59,7 @@ function draw() {
   text(Math.floor(numCookies), 306, 303);
 
   // Cost text next to each icon
-  textSize(50);
+  textSize(35);
   text(round(partsshopprice), 1510, 430);
   text(round(bodyshopprice), 1510, 830);
   text(round(paintshopprice), 1510, 1185);
