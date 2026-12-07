@@ -17,6 +17,7 @@ let partsshopprice;
 let paintshopprice;
 let wheelshopprice;
 let cuplershopprice;
+let partsupgradeactive
 
 async function setup() {
   createCanvas(2000, 2000);
@@ -40,6 +41,7 @@ async function setup() {
   paintshopprice = 500;
   wheelshopprice = 100;
   cuplershopprice = 15;
+  partsupgradeactive = await loadImage("Body Shop.png")
 }
 
 function draw() {
@@ -118,4 +120,34 @@ function mousePressed() {
       cuplershopprice = cuplershopprice * 1.15;
     }
   }
+
+ function displayupgrade1() {
+   var YValue = 0
+   var collumnumber = 0
+
+   for(var i = 0; i<partsupgrade; i++){
+  if(i < 10) {
+    YValue =620;
+  }
+
+     else if( i <20) {
+       YValue = 665;
+     }
+
+  else if (i < 30){
+    YValue = 370;
+  }
+
+  if (i%10 === 0){
+    collumnumber = 0;
+  }
+
+  image(partsupgradeactive, 50 + (collumnumber*25) , YValue, 20 ,20)
+     collumnumber++;
+   }
+
+
+   
 }
+   
+ }
