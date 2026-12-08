@@ -18,6 +18,11 @@ let paintshopprice;
 let wheelshopprice;
 let cuplershopprice;
 let partsupgradeactive
+let bodyshopactive
+let paintshopactive
+let wheelshopactive
+let cuplershopactive
+
 
 async function setup() {
   createCanvas(2000, 2000);
@@ -41,7 +46,11 @@ async function setup() {
   paintshopprice = 500;
   wheelshopprice = 100;
   cuplershopprice = 15;
-  partsupgradeactive = await loadImage("Body Shop.png")
+  partsupgradeactive = await loadImage("parts.png")
+  bodyshopactive = await loadImage("Body Shop.png")
+  cuplershopactive = await loadImage("Coupler Shop.png")
+  paintshopactive = await loadImage("paint shop.png")
+  wheelshopactive = await loadImage("wheel shop.png")
 }
 
 function draw() {
@@ -72,6 +81,12 @@ function draw() {
   if (countTime % 60 === 0) {
     numCookies = numCookies + (cuplerupgrade * 1) + (wheelupgrade * 8) + (paintupgrade * 45) + (partsupgrade * 260) + (bodyupgrade * 1500);
   }
+
+  displayupgrade1()
+  displayupgrade2()
+  displayupgrade3()
+  displayupgrade4()
+  displayupgrade5()
 }
 
 function mousePressed() {
@@ -120,34 +135,124 @@ function mousePressed() {
       cuplershopprice = cuplershopprice * 1.15;
     }
   }
-
- function displayupgrade1() {
-   var YValue = 0
-   var collumnumber = 0
-
-   for(var i = 0; i<partsupgrade; i++){
-  if(i < 10) {
-    YValue =620;
-  }
-
-     else if( i <20) {
-       YValue = 665;
-     }
-
-  else if (i < 30){
-    YValue = 370;
-  }
-
-  if (i%10 === 0){
-    collumnumber = 0;
-  }
-
-  image(partsupgradeactive, 50 + (collumnumber*25) , YValue, 20 ,20)
-     collumnumber++;
-   }
-
-
-   
 }
-   
- }
+
+function displayupgrade1() {
+  var YValue = 0;
+  var collumnumber = 0;
+
+  for (var i = 0; i < partsupgrade && i < 9; i++) {
+    if (i < 3) {
+      YValue = 245;
+    } else if (i < 6) {
+      YValue = 345;
+    } else if (i < 9) {
+      YValue = 445;
+    }
+
+    if (i % 3 === 0) {
+      collumnumber = 0;
+    }
+
+    if (partsupgradeactive) {
+      image(partsupgradeactive, 612 + (collumnumber * 270), YValue, 260, 90);
+    }
+    collumnumber++;
+  }
+}
+
+function displayupgrade2() {
+  var YValue = 0;
+  var collumnumber = 0;
+
+  for (var i = 0; i < bodyupgrade && i < 9; i++) {
+    if (i < 3) {
+      YValue = 593;
+    } else if (i < 6) {
+      YValue = 693;
+    } else if (i < 9) {
+      YValue = 793;
+    }
+
+    if (i % 3 === 0) {
+      collumnumber = 0;
+    }
+
+    if (bodyshopactive) {
+      image(bodyshopactive, 612 + (collumnumber * 270), YValue, 260, 90);
+    }
+    collumnumber++;
+  }
+}
+
+function displayupgrade3() {
+  var YValue = 0;
+  var collumnumber = 0;
+
+  for (var i = 0; i < paintupgrade && i < 9; i++) {
+    if (i < 3) {
+      YValue = 941;
+    } else if (i < 6) {
+      YValue = 1041;
+    } else if (i < 9) {
+      YValue = 1141;
+    }
+
+    if (i % 3 === 0) {
+      collumnumber = 0;
+    }
+
+    if (paintshopactive) {
+      image(paintshopactive, 612 + (collumnumber * 270), YValue, 260, 90);
+    }
+    collumnumber++;
+  }
+}
+
+function displayupgrade4() {
+  var YValue = 0;
+  var collumnumber = 0;
+
+  for (var i = 0; i < wheelupgrade && i < 9; i++) {
+    if (i < 3) {
+      YValue = 1289;
+    } else if (i < 6) {
+      YValue = 1389;
+    } else if (i < 9) {
+      YValue = 1489;
+    }
+
+    if (i % 3 === 0) {
+      collumnumber = 0;
+    }
+
+    if (wheelshopactive) {
+      image(wheelshopactive, 612 + (collumnumber * 270), YValue, 260, 90);
+    }
+    collumnumber++;
+  }
+}
+
+function displayupgrade5() {
+  var YValue = 0;
+  var collumnumber = 0;
+
+  for (var i = 0; i < cuplerupgrade && i < 9; i++) {
+    if (i < 3) {
+      YValue = 1637;
+    } else if (i < 6) {
+      YValue = 1737;
+    } else if (i < 9) {
+      YValue = 1837;
+    }
+
+    if (i % 3 === 0) {
+      collumnumber = 0;
+    }
+
+    if (cuplershopactive) {
+      image(cuplershopactive, 612 + (collumnumber * 270), YValue, 260, 90);
+    }
+    collumnumber++;
+  }
+}
